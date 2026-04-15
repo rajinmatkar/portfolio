@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rajin Matkar - Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ── RESET & BASE ── */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+```
+    body {
+        font-family: 'Poppins', sans-serif;
+        line-height: 1.6;
+        color: #333;
+        background-color: #f4f4f4;
+    }
+
+    .container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    /* ── NAVIGATION ── */
+    nav {
+        background-color: #2c3e50;
+        padding: 15px 0;
+        position: fixed;
+        top: 0;
+        width: 100%;
+        z-index: 1000;
+    }
+
+    nav .container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    #logo {
+        color: #ffffff;
+        font-size: 1.4rem;
+        font-weight: 700;
+        letter-spacing: 1px;
+    }
+
+    nav ul {
+        list-style: none;
+        display: flex;
+        gap: 25px;
+    }
+
+    nav ul li a {
+        color: #ecf0f1;
+        text-decoration: none;
+        font-size: 0.9rem;
+        font-weight: 400;
+        transition: color 0.3s;
+    }
+
+    nav ul li a:hover {
+        color: #3498db;
+    }
+
+    /* ── HERO SECTION ── */
+    .hero {
+        background-color: #2c3e50;
+        background-image: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+        color: #ffffff;
+        text-align: center;
+        padding: 160px 20px 100px;
+        margin-top: 55px;
+    }
+
+    .hero h1 {
+        font-size: 3rem;
+        font-weight: 700;
+        margin-bottom: 15px;
+        letter-spacing: 1px;
+    }
+
+    .hero p {
+        font-size: 1.1rem;
+        font-weight: 300;
+        margin-bottom: 30px;
+        opacity: 0.9;
+    }
+
+    .btn {
+        display: inline-block;
+        background-color: #e67e22;
+        color: #ffffff;
+        padding: 12px 32px;
+        border-radius: 5px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.95rem;
+        transition: background-color 0.3s, transform 0.2s;
+    }
+
+    .btn:hover {
+        background-color: #d35400;
+        transform: translateY(-2px);
+    }
+
+    /* ── SECTION COMMON ── */
+    section {
+        padding: 80px 20px;
+    }
+
+    .section-title {
+        text-align: center;
+        font-size: 2rem;
+        font-weight: 700;
+        color: #2c3e50;
+        margin-bottom: 50px;
+        position: relative;
+    }
+
+    .section-title::after {
+        content: '';
+        display: block;
+        width: 60px;
+        height: 4px;
+        background-color: #3498db;
+        margin: 12px auto 0;
+        border-radius: 2px;
+    }
+
+    /* ── ABOUT ── */
+    .about {
+        background-color: #ffffff;
+    }
+
+    .about-content {
+        max-width: 750px;
+        margin: 0 auto;
+        text-align: center;
+    }
+
+    .about-content p {
+        font-size: 1.05rem;
+        color: #555;
+        line-height: 1.9;
+    }
+
+    /* ── SKILLS ── */
+    .skills {
+        background-color: #ecf0f1;
+    }
+
+    .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 25px;
+    }
+
+    .skill-item {
+        background-color: #ffffff;
+        border-radius: 8px;
+        padding: 30px 25px;
+        text-align: center;
+        border-top: 4px solid #3498db;
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .skill-item:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .skill-item h3 {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #2c3e50;
+        margin-bottom: 10px;
+    }
+
+    .skill-item p {
+        font-size: 0.9rem;
+        color: #777;
+        line-height: 1.6;
+    }
+
+    /* ── PROJECTS ── */
+    .projects {
+        background-color: #ffffff;
+    }
+
+    .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 25px;
+    }
+
+    .project-card {
+        background-color: #f9f9f9;
+        border: 1px solid #e0e0e0;
+        border-radius: 10px;
+        padding: 30px 25px;
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .project-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .project-card h3 {
+        font-size: 1.15rem;
+        font-weight: 600;
+        color: #2c3e50;
+        margin-bottom: 12px;
+    }
+
+    .project-card p {
+        font-size: 0.9rem;
+        color: #666;
+        line-height: 1.7;
+    }
+
+    /* ── CONTACT ── */
+    .contact {
+        background-color: #2c3e50;
+        color: #ffffff;
+        text-align: center;
+    }
+
+    .contact .section-title {
+        color: #ffffff;
+    }
+
+    .contact .section-title::after {
+        background-color: #e67e22;
+    }
+
+    .contact-info {
+        max-width: 550px;
+        margin: 0 auto;
+    }
+
+    .contact-info h3 {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #3498db;
+        margin-bottom: 12px;
+        word-break: break-word;
+    }
+
+    .contact-info p {
+        font-size: 1rem;
+        color: rgba(255, 255, 255, 0.75);
+        line-height: 1.8;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+        background-color: #1a252f;
+        color: rgba(255, 255, 255, 0.5);
+        text-align: center;
+        padding: 20px;
+        font-size: 0.85rem;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+        .hero h1 { font-size: 2rem; }
+        nav ul { gap: 12px; }
+        #logo { font-size: 1.1rem; }
+    }
+</style>
+```
+
+</head>
+<body>
+
+```
+<nav>
+    <div class="container">
+        <div id="logo">Rajin Matkar</div>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+
+<section id="home" class="hero">
+    <div class="container">
+        <h1>Rajin Matkar</h1>
+        <p>Passionate developer who loves playing cricket and listening to music</p>
+        <a href="#projects" class="btn">View My Work</a>
+    </div>
+</section>
+
+<section id="about" class="about">
+    <div class="container">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-content">
+            <p>I love playing cricket and listening to music. I'm a second-year B.Tech Computer Engineering student with a strong foundation in core computer science principles. I am particularly interested in databases and proficient in Python, with a growing focus on exploring the domains of cloud computing and cybersecurity.</p>
+        </div>
+    </div>
+</section>
+
+<section id="skills" class="skills">
+    <div class="container">
+        <h2 class="section-title">Skills</h2>
+        <div class="skills-grid">
+            <div class="skill-item">
+                <h3>Python</h3>
+                <p>Frontend development, scripting</p>
+            </div>
+            <div class="skill-item">
+                <h3>Web Development</h3>
+                <p>HTML, CSS, JavaScript</p>
+            </div>
+            <div class="skill-item">
+                <h3>Hackathons</h3>
+                <p>participated in Smart India Hackathon</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="projects" class="projects">
+    <div class="container">
+        <h2 class="section-title">Projects &amp; Achievements</h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <h3>young minds</h3>
+                <p>A website me and my group created from scratch. It guide students in career alignment, program selection, and profile building..</p>
+            </div>
+             
+            <div class="project-card">
+                <h3>Student ID card generator with Qr code </h3>
+                <p>An application for college faculty,used to generate student id card with qr code.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="contact" class="contact">
+    <div class="container">
+        <h2 class="section-title">Get In Touch</h2>
+        <div class="contact-info">
+            <h3>rahulr24comp@student.mes.ac.in</h3>
+            <p>Ready to collaborate on exciting projects! Email me for opportunities.</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <p>&copy; 2026 Rajin Matkar. All rights reserved.</p>
+    </div>
+</footer>
+```
+
+</body>
+</html>
+
